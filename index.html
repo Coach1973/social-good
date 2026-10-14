@@ -426,14 +426,13 @@ footer a:hover{text-decoration:underline}
 
 <section class="formsec" id="submit"><div class="wrap">
   <div><div class="kicker">留下足跡</div><h2>你的足跡，<br>我們想看見。</h2><p class="lead">不用寫得很漂亮，留下姓名和你的投入就好。</p></div>
-  <form id="fp" onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';">
-    <div><label>姓名 <i>*</i></label><input required></div>
-    <div><label>手機號碼 <i>*</i></label><input required inputmode="tel"></div>
-    <div class="full"><label>公司／職稱</label><input></div>
-    <div class="full"><label>你的公益投入 <i>*</i></label><textarea required placeholder="例：多年來持續捐款、擔任志工、協助弱勢…寫一句話就好"></textarea></div>
+  <form id="fp" data-works-form="social-good" data-success="謝謝你，你的足跡我們收到了！發起人團隊會盡快與你聯絡。">
+    <div><label for="fp-name">姓名 <i>*</i></label><input id="fp-name" name="name" required autocomplete="name"></div>
+    <div><label for="fp-phone">手機號碼 <i>*</i></label><input id="fp-phone" name="phone" required inputmode="tel" autocomplete="tel"></div>
+    <div class="full"><label for="fp-company">公司／職稱</label><input id="fp-company" name="company" autocomplete="organization"></div>
+    <div class="full"><label for="fp-msg">你的公益投入 <i>*</i></label><textarea id="fp-msg" name="message" required placeholder="例：多年來持續捐款、擔任志工、協助弱勢…寫一句話就好"></textarea></div>
     <div class="full"><button class="btn btn-main" type="submit">留下我的足跡 →</button></div>
-    <p class="formnote full">目前為展示版表單，送出後不會寄出資料。</p>
-    <div class="ok" id="ok">謝謝你，已收到你的足跡（展示版）。正式開放後，資料會寄給發起人團隊。</div>
+    <p class="formnote full">送出後資料會直接交給發起人團隊，只用於聯絡你，不會公開電話。</p>
   </form>
 </div></section>
 
@@ -476,5 +475,6 @@ document.querySelectorAll('.ev').forEach(b=>b.onclick=()=>{const e=EV[b.dataset.
 evm.querySelector('.x').onclick=()=>evm.classList.remove('on');evm.onclick=e=>{if(e.target===evm)evm.classList.remove('on')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('on');evm.classList.remove('on')}if(!lb.classList.contains('on'))return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 </script>
+<script src="/static/works-form.js" defer></script>
 </body>
 </html>
