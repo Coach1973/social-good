@@ -478,5 +478,7 @@ evm.querySelector('.x').onclick=()=>evm.classList.remove('on');evm.onclick=e=>{i
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('on');evm.classList.remove('on')}if(!lb.classList.contains('on'))return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 </script>
 <script src="/static/works-form.js" defer></script>
+<!-- 窄螢幕漢堡選單：連結自動複製頂部選單（2026-10-14，共用模組 /static/nav-burger.js） -->
+<script src="/static/nav-burger.js?v=1" defer data-links=".navlinks a" data-host="nav.top .wrap" data-before="nav.top .wrap > .btn" data-bp="1080" data-btn-bg="#FFF0C2" data-btn-fg="#2A2118" data-btn-ring="rgba(242,122,26,.35)" data-panel-bg="#FFFBF1" data-panel-fg="#2A2118" data-accent="#F27A1A" data-line="#F1E3C4" data-cta="nav.top .wrap > .btn" data-cta-bp="560"></script>
 </body>
 </html>
